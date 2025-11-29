@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Set IDR as default currency for the company -->
+        <record id="base.IDR" model="res.currency">
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Update main company to use IDR as default currency -->
+        <record id="base.main_company" model="res.company">
+            <field name="currency_id" ref="base.IDR"/>
+        </record>
+    </data>
+</odoo>

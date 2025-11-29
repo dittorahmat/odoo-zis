@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- PSAK 409 Compliant Journals -->
+
+        <!-- Amanah Bank Journal -->
+        <record id="journal_amanah_bank" model="account.journal">
+            <field name="name">Bank Amanah Zakat</field>
+            <field name="code">AAB</field>
+            <field name="type">bank</field>
+            <field name="default_account_id" ref="account_bank_amanah"/>
+        </record>
+
+        <!-- Amanah Cash Journal -->
+        <record id="journal_amanah_cash" model="account.journal">
+            <field name="name">Kas Amanah Zakat</field>
+            <field name="code">AAC</field>
+            <field name="type">cash</field>
+            <field name="default_account_id" ref="account_cash_amanah"/>
+        </record>
+
+        <!-- Operational Bank Journal -->
+        <record id="journal_ops_bank" model="account.journal">
+            <field name="name">Bank Operasional Amil</field>
+            <field name="code">OAB</field>
+            <field name="type">bank</field>
+            <field name="default_account_id" ref="account_bank_amil"/>
+        </record>
+
+        <!-- Operational Cash Journal -->
+        <record id="journal_ops_cash" model="account.journal">
+            <field name="name">Kas Operasional Amil</field>
+            <field name="code">OAC</field>
+            <field name="type">cash</field>
+            <field name="default_account_id" ref="account_cash_amil"/>
+        </record>
+
+        <!-- Receipts Journal for Amanah -->
+        <record id="journal_amanah_receipts" model="account.journal">
+            <field name="name">Penerimaan Amanah</field>
+            <field name="code">RPA</field>
+            <field name="type">general</field>
+        </record>
+
+        <!-- Disbursements Journal for Amanah -->
+        <record id="journal_amanah_disbursements" model="account.journal">
+            <field name="name">Penyaluran Amanah</field>
+            <field name="code">PSA</field>
+            <field name="type">general</field>
+        </record>
+
+        <!-- Sale journal for operational income recognition -->
+        <record id="journal_amil_sale" model="account.journal">
+            <field name="name">Pendapatan Amil</field>
+            <field name="code">PAM</field>
+            <field name="type">sale</field>
+        </record>
+    </data>
+</odoo>

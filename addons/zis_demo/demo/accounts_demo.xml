@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- PSAK 409 Compliant Accounts -->
+
+        <!-- Amanah Accounts (Assets) -->
+        <record id="account_amanah_zakat" model="account.account">
+            <field name="code">110001</field>
+            <field name="name">Amanah Zakat</field>
+            <field name="account_type">asset_current</field>
+            <field name="group_id" ref="account_group_amanah_zakat"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_amanah_infak" model="account.account">
+            <field name="code">120001</field>
+            <field name="name">Amanah Infak</field>
+            <field name="account_type">asset_current</field>
+            <field name="group_id" ref="account_group_amanah_infak"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_amanah_shodaqoh" model="account.account">
+            <field name="code">130001</field>
+            <field name="name">Amanah Shodaqoh</field>
+            <field name="account_type">asset_current</field>
+            <field name="group_id" ref="account_group_amanah_shodaqoh"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <!-- Distribution Liability Accounts -->
+        <record id="account_distribusi_zakat" model="account.account">
+            <field name="code">210001</field>
+            <field name="name">Zakat yang Harus Didistribusikan</field>
+            <field name="account_type">liability_current</field>
+            <field name="group_id" ref="account_group_distribusi_zakat"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_distribusi_infak" model="account.account">
+            <field name="code">220001</field>
+            <field name="name">Infak yang Harus Didistribusikan</field>
+            <field name="account_type">liability_current</field>
+            <field name="group_id" ref="account_group_distribusi_infak"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_distribusi_shodaqoh" model="account.account">
+            <field name="code">230001</field>
+            <field name="name">Shodaqoh yang Harus Didistribusikan</field>
+            <field name="account_type">liability_current</field>
+            <field name="group_id" ref="account_group_distribusi_shodaqoh"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <!-- Operational Cash and Bank Accounts (Company Assets, not Amanah) -->
+        <record id="account_cash_amil" model="account.account">
+            <field name="code">100001</field>
+            <field name="name">Kas Operasional Amil</field>
+            <field name="account_type">asset_cash</field>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_bank_amil" model="account.account">
+            <field name="code">100002</field>
+            <field name="name">Rekening Operasional Amil</field>
+            <field name="account_type">asset_cash</field>
+            <field name="reconcile" eval="True"/>
+        </record>
+
+        <!-- Amanah Cash and Bank Accounts (for Zakat funds) -->
+        <record id="account_cash_amanah" model="account.account">
+            <field name="code">110002</field>
+            <field name="name">Kas Amanah Zakat</field>
+            <field name="account_type">asset_cash</field>
+            <field name="group_id" ref="account_group_amanah_zakat"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_bank_amanah" model="account.account">
+            <field name="code">110003</field>
+            <field name="name">Rekening Amanah Zakat</field>
+            <field name="account_type">asset_cash</field>
+            <field name="group_id" ref="account_group_amanah_zakat"/>
+            <field name="reconcile" eval="True"/>
+        </record>
+
+        <!-- Pendapatan Amil Accounts -->
+        <record id="account_pendapatan_amil_zakat" model="account.account">
+            <field name="code">400001</field>
+            <field name="name">Pendapatan Amil Zakat</field>
+            <field name="account_type">income_other</field>
+            <field name="group_id" ref="account_group_pendapatan_amil"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_pendapatan_amil_infak" model="account.account">
+            <field name="code">400002</field>
+            <field name="name">Pendapatan Amil Infak</field>
+            <field name="account_type">income_other</field>
+            <field name="group_id" ref="account_group_pendapatan_amil"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_pendapatan_amil_shodaqoh" model="account.account">
+            <field name="code">400003</field>
+            <field name="name">Pendapatan Amil Shodaqoh</field>
+            <field name="account_type">income_other</field>
+            <field name="group_id" ref="account_group_pendapatan_amil"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <!-- Beban Operasional Amil Accounts -->
+        <record id="account_beban_distribusi_zakat" model="account.account">
+            <field name="code">500001</field>
+            <field name="name">Beban Distribusi Zakat</field>
+            <field name="account_type">expense</field>
+            <field name="group_id" ref="account_group_beban_amil"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_beban_distribusi_infak" model="account.account">
+            <field name="code">500002</field>
+            <field name="name">Beban Distribusi Infak</field>
+            <field name="account_type">expense</field>
+            <field name="group_id" ref="account_group_beban_amil"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_beban_distribusi_shodaqoh" model="account.account">
+            <field name="code">500003</field>
+            <field name="name">Beban Distribusi Shodaqoh</field>
+            <field name="account_type">expense</field>
+            <field name="group_id" ref="account_group_beban_amil"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_beban_operasional_amil" model="account.account">
+            <field name="code">500004</field>
+            <field name="name">Beban Operasional Amil</field>
+            <field name="account_type">expense</field>
+            <field name="group_id" ref="account_group_beban_amil"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <!-- Assets Account for Non-Cash Donations -->
+        <record id="account_assets_current" model="account.account">
+            <field name="code">110004</field>
+            <field name="name">Aset Non-Tunai Amanah</field>
+            <field name="account_type">asset_current</field>
+            <field name="group_id" ref="account_group_amanah_zakat"/>
+            <field name="reconcile" eval="False"/>
+        </record>
+    </data>
+</odoo>

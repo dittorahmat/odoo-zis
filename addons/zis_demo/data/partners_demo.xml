@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Donors -->
+        <record id="partner_donor_1" model="res.partner">
+            <field name="name">Pak Budi Santoso</field>
+            <field name="email">budi.santoso@example.com</field>
+            <field name="is_company" eval="False"/>
+        </record>
+
+        <record id="partner_donor_2" model="res.partner">
+            <field name="name">Ibu Siti Aminah</field>
+            <field name="email">siti.aminah@example.com</field>
+            <field name="is_company" eval="False"/>
+        </record>
+
+        <record id="partner_donor_3" model="res.partner">
+            <field name="name">PT. Maju Jaya Abadi</field>
+            <field name="email">info@majujaya.com</field>
+            <field name="is_company" eval="True"/>
+        </record>
+
+        <!-- Recipients (Mustahiq) -->
+        <record id="partner_recipient_1" model="res.partner">
+            <field name="name">Pak Ahmad Zaini</field>
+            <field name="email">ahmad.zaini@example.com</field>
+            <field name="is_company" eval="False"/>
+        </record>
+
+        <record id="partner_recipient_2" model="res.partner">
+            <field name="name">Ibu Fatimah Binti Ali</field>
+            <field name="email">fatimah.ali@example.com</field>
+            <field name="is_company" eval="False"/>
+        </record>
+
+        <record id="partner_recipient_3" model="res.partner">
+            <field name="name">Yayasan Panti Asuhan Bakti Bangsa</field>
+            <field name="email">info@pantiasuhan.com</field>
+            <field name="is_company" eval="True"/>
+        </record>
+
+        <!-- Vendor/Service Provider -->
+        <record id="partner_vendor_1" model="res.partner">
+            <field name="name">CV. Pembangunan Umat</field>
+            <field name="email">info@pembangunanumat.com</field>
+            <field name="is_company" eval="True"/>
+        </record>
+    </data>
+</odoo>

@@ -24,11 +24,11 @@
     'version': '19.0.1.0.0',
     'category': 'Accounting',
     'live_test_url': 'https://kit.easyinstance.com/web/login?redirect=/odoo/accounting',
-    'summary': """Odoo 19 Accounting, Odoo 19 Accounting Reports, Odoo18 Accounting, Odoo Accounting, Odoo19 Financial Reports, Odoo19 Asset, Odoo19 Profit and Loss, PDC, Followups, Odoo19, Accounting, Odoo Apps, Reports""",
+    'summary': """Odoo 19 Accounting, Odoo 19 Accounting Reports, Odoo 19 Financial Reports, Odoo 19 Asset, Odoo 19 Profit and Loss, PDC, Followups, Accounting, Odoo Apps, Reports""",
     'description': """ Odoo 19 Accounting, The module used to manage the Full
-     Account Features that can manage the Account Reports,Journals Asset and 
-     Budget Management, Accounting Reports, PDC, Credit Limit, 
-     Follow Ups,  Day-Bank-Cash book report, Odoo 18 Accounting, odoo apps""",
+     Account Features that can manage the Account Reports, Journals, Asset and
+     Budget Management, Accounting Reports, PDC, Credit Limit,
+     Follow Ups, Day-Bank-Cash book report, odoo apps""",
     'author': 'Cybrosys Techno Solutions',
     'company': 'Cybrosys Techno Solutions',
     'maintainer': 'Cybrosys Techno Solutions',

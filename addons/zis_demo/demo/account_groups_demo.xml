@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- PSAK 409 Compliant Account Groups -->
+
+        <!-- Amanah Groups (Zakat Amanah) -->
+        <record id="account_group_amanah_zakat" model="account.group">
+            <field name="name">Amanah Zakat</field>
+            <field name="code_prefix_start">110</field>
+            <field name="code_prefix_end">119</field>
+        </record>
+
+        <record id="account_group_amanah_infak" model="account.group">
+            <field name="name">Amanah Infak</field>
+            <field name="code_prefix_start">120</field>
+            <field name="code_prefix_end">129</field>
+        </record>
+
+        <record id="account_group_amanah_shodaqoh" model="account.group">
+            <field name="name">Amanah Shodaqoh</field>
+            <field name="code_prefix_start">130</field>
+            <field name="code_prefix_end">139</field>
+        </record>
+
+        <!-- Distribution Groups (Dana untuk Didistribusikan) -->
+        <record id="account_group_distribusi_zakat" model="account.group">
+            <field name="name">Distribusi Zakat</field>
+            <field name="code_prefix_start">210</field>
+            <field name="code_prefix_end">219</field>
+        </record>
+
+        <record id="account_group_distribusi_infak" model="account.group">
+            <field name="name">Distribusi Infak</field>
+            <field name="code_prefix_start">220</field>
+            <field name="code_prefix_end">229</field>
+        </record>
+
+        <record id="account_group_distribusi_shodaqoh" model="account.group">
+            <field name="name">Distribusi Shodaqoh</field>
+            <field name="code_prefix_start">230</field>
+            <field name="code_prefix_end">239</field>
+        </record>
+
+        <!-- Operational Groups (Pendapatan dan Beban Amil) -->
+        <record id="account_group_pendapatan_amil" model="account.group">
+            <field name="name">Pendapatan Amil</field>
+            <field name="code_prefix_start">400</field>
+            <field name="code_prefix_end">409</field>
+        </record>
+
+        <record id="account_group_beban_amil" model="account.group">
+            <field name="name">Beban Operasional Amil</field>
+            <field name="code_prefix_start">500</field>
+            <field name="code_prefix_end">509</field>
+        </record>
+    </data>
+</odoo>
