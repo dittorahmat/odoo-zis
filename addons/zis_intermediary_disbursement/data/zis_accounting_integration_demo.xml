@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Execute mark paid action for demo disbursement request to create accounting entries -->
+        <function model="zis.disbursement.request" name="action_mark_paid">
+            <value eval="[ref('demo_disbursement_request_4')]" name="active_ids"/>
+        

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Intermediary Institutions -->
+        <record id="demo_intermediary_institution_1" model="zis.intermediary.institution">
+            <field name="name">Lembaga Amil Zakat Nasional Sejahtera</field>
+            <field name="tier">tier1</field>
+            <field name="description">Lembaga besar dengan rekam jejak sangat baik dalam penyaluran ZIS</field>
+            <field name="contact_person">Dr. Ahmad Mukhlisin, M.Ag</field>
+            <field name="phone">+62 21 1234 5678</field>
+            <field name="email">info@laznas-sejahtera.or.id</field>
+            <field name="address">Jl. Amal No. 123, Jakarta Pusat</field>
+            <field name="mou_attached">True</field>
+            <field name="performance_score">92.5</field>
+            <field name="last_evaluation_date">2025-06-15</field>
+            <field name="status">active</field>
+        </record>
+
+        <record id="demo_intermediary_institution_2" model="zis.intermediary.institution">
+            <field name="name">Yayasan Peduli Ummat Mandiri</field>
+            <field name="tier">tier2</field>
+            <field name="description">Lembaga menengah dengan rekam jejak baik dalam pemberdayaan ekonomi mustahik</field>
+            <field name="contact_person">Ust. Siti Nurjanah, S.Sos</field>
+            <field name="phone">+62 21 8765 4321</field>
+            <field name="email">kontak@yayasan-peduli.or.id</field>
+            <field name="address">Jl. Harapan Bangsa No. 45, Jakarta Timur</field>
+            <field name="mou_attached">True</field>
+            <field name="performance_score">85.0</field>
+            <field name="last_evaluation_date">2025-07-20</field>
+            <field name="status">active</field>
+        </record>
+
+        <record id="demo_intermediary_institution_3" model="zis.intermediary.institution">
+            <field name="name">Komunitas Berbagi Berkah</field>
+            <field name="tier">tier3</field>
+            <field name="description">Lembaga baru yang fokus pada distribusi zakat langsung ke mustahik</field>
+            <field name="contact_person">Muhammad Arifin</field>
+            <field name="phone">+62 21 5555 0000</field>
+            <field name="email">admin@berbagi-berkah.org</field>
+            <field name="address">Jl. Kesejahteraan Rakyat No. 78, Jakarta Utara</field>
+            <field name="mou_attached">False</field>
+            <field name="performance_score">0.0</field>
+            <field name="status">active</field>
+        </record>
+    </data>
+</odoo>

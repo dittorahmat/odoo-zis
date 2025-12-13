@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Disbursement Request List View -->
+        <record id="view_zis_disbursement_request_list" model="ir.ui.view">
+            <field name="name">zis.disbursement.request.list</field>
+            <field name="model">zis.disbursement.request</field>
+            <field name="arch" type="xml">
+                <list string="Disbursement Requests" 
+                      decoration-danger="state=='rejected'" 
+                      decoration-success="state in ('approved','paid')" 
+                      decoration-info="state in ('pending_approval_1', 'pending_approval_2', 'pending_approval_3', 'pending_approval_4')">
+                    <field name="name"/>
+                    <field name="intermediary_id"/>
+                    <field name="program_name"/>
+                    <field name="amount" widget="monetary"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="date_request"/>
+                    <field name="date_required"/>
+                    <field name="state"/>
+                    <field name="required_approval_count"/>
+                    <field name="current_approval_count"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Disbursement Request Form View -->
+        <record id="view_zis_disbursement_request_form" model="ir.ui.view">
+            <field name="name">zis.disbursement.request.form</field>
+            <field name="model">zis.disbursement.request</field>
+            <field name="arch" type="xml">
+                <form string="Disbursement Request">
+                    <header>
+                        <button name="action_submit" type="object" string="Submit for Approval"
+                                invisible="state!='draft'" class="btn-primary"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_user"/>
+                        <button name="action_approve_level_1" type="object" string="Approve Level 1"
+                                invisible="state!='pending_approval_1' or (approval_level_1_id != uid or approval_level_1_status != 'pending')"
+                                class="btn-success"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_reject_level_1" type="object" string="Reject Level 1"
+                                invisible="state!='pending_approval_1' or (approval_level_1_id != uid or approval_level_1_status != 'pending')"
+                                class="btn-danger"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_approve_level_2" type="object" string="Approve Level 2"
+                                invisible="state!='pending_approval_2' or (approval_level_2_id != uid or approval_level_2_status != 'pending')"
+                                class="btn-success"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_reject_level_2" type="object" string="Reject Level 2"
+                                invisible="state!='pending_approval_2' or (approval_level_2_id != uid or approval_level_2_status != 'pending')"
+                                class="btn-danger"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_approve_level_3" type="object" string="Approve Level 3"
+                                invisible="state!='pending_approval_3' or (approval_level_3_id != uid or approval_level_3_status != 'pending')"
+                                class="btn-success"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_reject_level_3" type="object" string="Reject Level 3"
+                                invisible="state!='pending_approval_3' or (approval_level_3_id != uid or approval_level_3_status != 'pending')"
+                                class="btn-danger"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_approve_level_4" type="object" string="Approve Level 4"
+                                invisible="state!='pending_approval_4' or (approval_level_4_id != uid or approval_level_4_status != 'pending')"
+                                class="btn-success"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_manager"/>
+                        <button name="action_reject_level_4" type="object" string="Reject Level 4"
+                                invisible="state!='pending_approval_4' or (approval_level_4_id != uid or approval_level_4_status != 'pending')"
+                                class="btn-danger"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_manager"/>
+                        <button name="action_mark_paid" type="object" string="Mark as Paid"
+                                invisible="state!='approved'" class="btn-primary"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_manager"/>
+                        <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                                invisible="state!='rejected'" class="btn-default"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_manager"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,submitted,approved,paid"
+                               statusbar_colors='{"rejected":"red","approved":"blue"}'/>
+                    </header>
+                    <sheet>
+                        <div class="o_form_sheet_bg" style="position: relative;">
+                            <div class="oe_ribbon oe_left oe_blue">
+                                <h2>ZIS Disbursement Request</h2>
+                            </div>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="intermediary_id"/>
+                                <field name="partner_id" domain="[('supplier_rank', '>', 0)]"/>
+                                <field name="program_name"/>
+                                <field name="date_request"/>
+                                <field name="date_required"/>
+                            </group>
+                            <group>
+                                <field name="amount" widget="monetary"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="required_approval_count"/>
+                                <field name="current_approval_count"/>
+                                <field name="description"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Approval Workflow" groups="zis_intermediary_disbursement.group_zis_intermediary_approver,base.group_system">
+                                <group string="Approval Requirements">
+                                    <field name="required_approval_count"/>
+                                    <field name="current_approval_count"/>
+                                </group>
+                                <group string="Physical Approval Requirements">
+                                    <field name="require_physical_approval_1"/>
+                                    <field name="require_physical_approval_2"/>
+                                    <field name="require_physical_approval_3"/>
+                                    <field name="require_physical_approval_4"/>
+                                </group>
+                                <group string="Approval Levels">
+                                    <group>
+                                        <group string="Level 1">
+                                            <field name="approval_level_1_id"/>
+                                            <field name="approval_level_1_date"/>
+                                            <field name="approval_level_1_status"/>
+                                            <field name="physical_approval_1_status" decoration-info="physical_approval_1_status=='pending'" decoration-success="physical_approval_1_status=='approved'" decoration-danger="physical_approval_1_status=='rejected'"/>
+                                        </group>
+                                        <group string="Level 2">
+                                            <field name="approval_level_2_id"/>
+                                            <field name="approval_level_2_date"/>
+                                            <field name="approval_level_2_status"/>
+                                            <field name="physical_approval_2_status" decoration-info="physical_approval_2_status=='pending'" decoration-success="physical_approval_2_status=='approved'" decoration-danger="physical_approval_2_status=='rejected'"/>
+                                        </group>
+                                    </group>
+                                    <group>
+                                        <group string="Level 3">
+                                            <field name="approval_level_3_id"/>
+                                            <field name="approval_level_3_date"/>
+                                            <field name="approval_level_3_status"/>
+                                            <field name="physical_approval_3_status" decoration-info="physical_approval_3_status=='pending'" decoration-success="physical_approval_3_status=='approved'" decoration-danger="physical_approval_3_status=='rejected'"/>
+                                        </group>
+                                        <group string="Level 4">
+                                            <field name="approval_level_4_id"/>
+                                            <field name="approval_level_4_date"/>
+                                            <field name="approval_level_4_status"/>
+                                            <field name="physical_approval_4_status" decoration-info="physical_approval_4_status=='pending'" decoration-success="physical_approval_4_status=='approved'" decoration-danger="physical_approval_4_status=='rejected'"/>
+                                        </group>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Physical Approval Documents">
+                                <group string="Physical Approval 1">
+                                    <field name="physical_approval_1_status"/>
+                                    <field name="require_physical_approval_1" invisible="1"/>
+                                    <field name="physical_approval_1_document" filename="physical_approval_1_document_name" invisible="not require_physical_approval_1 and physical_approval_1_status == 'not_required'"/>
+                                    <field name="physical_approval_1_document_name" invisible="1"/>
+                                    <field name="physical_approval_1_date"/>
+                                </group>
+                                <group string="Physical Approval 2">
+                                    <field name="physical_approval_2_status"/>
+                                    <field name="require_physical_approval_2" invisible="1"/>
+                                    <field name="physical_approval_2_document" filename="physical_approval_2_document_name" invisible="not require_physical_approval_2 and physical_approval_2_status == 'not_required'"/>
+                                    <field name="physical_approval_2_document_name" invisible="1"/>
+                                    <field name="physical_approval_2_date"/>
+                                </group>
+                                <group string="Physical Approval 3">
+                                    <field name="physical_approval_3_status"/>
+                                    <field name="require_physical_approval_3" invisible="1"/>
+                                    <field name="physical_approval_3_document" filename="physical_approval_3_document_name" invisible="not require_physical_approval_3 and physical_approval_3_status == 'not_required'"/>
+                                    <field name="physical_approval_3_document_name" invisible="1"/>
+                                    <field name="physical_approval_3_date"/>
+                                </group>
+                                <group string="Physical Approval 4">
+                                    <field name="physical_approval_4_status"/>
+                                    <field name="require_physical_approval_4" invisible="1"/>
+                                    <field name="physical_approval_4_document" filename="physical_approval_4_document_name" invisible="not require_physical_approval_4 and physical_approval_4_status == 'not_required'"/>
+                                    <field name="physical_approval_4_document_name" invisible="1"/>
+                                    <field name="physical_approval_4_date"/>
+                                </group>
+                            </page>
+
+                            <page string="Attachments">
+                                <field name="attachment_ids" widget="many2many_binary"
+                                       options="{'accepted_mime_types': 'image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document'}">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="create_date"/>
+                                        <field name="file_size"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Basic Search View for Disbursement Requests -->
+        <record id="view_zis_disbursement_request_search" model="ir.ui.view">
+            <field name="name">zis.disbursement.request.search.basic</field>
+            <field name="model">zis.disbursement.request</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="intermediary_id"/>
+                    <field name="program_name"/>
+                    <field name="state"/>
+                    <field name="amount"/>
+                    <filter name="draft_state" string="Draft" domain="[('state','=','draft')]"/>
+                    <filter name="approved_state" string="Approved" domain="[('state','=','approved')]"/>
+                    <filter name="paid_state" string="Paid" domain="[('state','=','paid')]"/>
+                </search>
+            </field>
+        </record>
+
+    </data>
+</odoo>

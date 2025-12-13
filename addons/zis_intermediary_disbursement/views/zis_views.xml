@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Update existing views to reference correct model names -->
+
+        <!-- Intermediary Institution Views -->
+        <record id="view_zis_intermediary_tree" model="ir.ui.view">
+            <field name="name">zis.intermediary.institution.tree</field>
+            <field name="model">zis.intermediary.institution</field>
+            <field name="arch" type="xml">
+                <tree string="Intermediary Institutions">
+                    <field name="name"/>
+                    <field name="tier"/>
+                    <field name="status"/>
+                    <field name="total_disbursed" widget="monetary"/>
+                    <field name="active"/>
+                    <field name="last_evaluation_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Intermediary Institution Form View -->
+        <record id="view_zis_intermediary_form" model="ir.ui.view">
+            <field name="name">zis.intermediary.institution.form</field>
+            <field name="model">zis.intermediary.institution</field>
+            <field name="arch" type="xml">
+                <form string="Intermediary Institution">
+                    <header>
+                        <field name="status" widget="statusbar" statusbar_visible="active,suspended"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_disbursement_requests" 
+                                    string="Disbursement Requests" 
+                                    type="object" 
+                                    class="oe_stat_button" 
+                                    icon="fa-list"/>
+                        </div>
+                        <widget name="web_ribbon" title="ZIS Intermediary" bg_color="#87CEEB"/>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="tier"/>
+                                <field name="status"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="contact_person"/>
+                                <field name="phone"/>
+                                <field name="email"/>
+                                <field name="mou_attached"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="General Information">
+                                <group>
+                                    <field name="description" colspan="2"/>
+                                </group>
+                                <group string="Address">
+                                    <field name="address" colspan="2"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Documents">
+                                <group>
+                                    <field name="legal_docs" filename="legal_docs_name"/>
+                                    <field name="legal_docs_name" invisible="1"/>
+                                </group>
+                                <group>
+                                    <field name="mou_attached"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Performance">
+                                <group>
+                                    <field name="last_evaluation_date"/>
+                                    <field name="performance_score"/>
+                                    <field name="total_disbursed" widget="monetary"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Disbursement Requests">
+                                <field name="disbursement_request_ids">
+                                    <tree string="Disbursement Requests">
+                                        <field name="name"/>
+                                        <field name="program_name"/>
+                                        <field name="amount" widget="monetary"/>
+                                        <field name="date_request"/>
+                                        <field name="state"/>
+                                        <field name="partner_id"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                        
+                        <group>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View for Intermediary Institutions -->
+        <record id="view_zis_intermediary_search" model="ir.ui.view">
+            <field name="name">zis.intermediary.institution.search</field>
+            <field name="model">zis.intermediary.institution</field>
+            <field name="arch" type="xml">
+                <search string="Search Intermediary Institutions">
+                    <field name="name" string="Intermediary"/>
+                    <field name="tier"/>
+                    <field name="status"/>
+                    <field name="contact_person"/>
+                    <filter name="active" string="Active" domain="[('active','=',True)]"/>
+                    <filter name="suspended" string="Suspended" domain="[('status','=','suspended')]"/>
+                    <filter name="with_mou" string="With MOU" domain="[('mou_attached','=',True)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Tier" name="group_by_tier" domain="[]" context="{'group_by':'tier'}"/>
+                        <filter string="Status" name="group_by_status" domain="[]" context="{'group_by':'status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action for Intermediary Institutions -->
+        <record id="action_zis_intermediary_institutions" model="ir.actions.act_window">
+            <field name="name">Intermediary Institutions</field>
+            <field name="res_model">zis.intermediary.institution</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Add your first intermediary institution!
+                </p><p>
+                    Manage intermediary institutions that will help disburse ZIS funds to ultimate recipients.
+                </p>
+            </field>
+        </record>
+
+        <!-- Disbursement Request Views -->
+        <record id="view_zis_disbursement_request_tree" model="ir.ui.view">
+            <field name="name">zis.disbursement.request.tree</field>
+            <field name="model">zis.disbursement.request</field>
+            <field name="arch" type="xml">
+                <tree string="Disbursement Requests" decoration-danger="state=='rejected'" decoration-success="state in ('approved','paid')" decoration-info="state in ('pending_approval_1', 'pending_approval_2', 'pending_approval_3', 'pending_approval_4')">
+                    <field name="name"/>
+                    <field name="intermediary_id"/>
+                    <field name="partner_id"/>
+                    <field name="program_name"/>
+                    <field name="amount" widget="monetary"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="date_request"/>
+                    <field name="date_required"/>
+                    <field name="state"/>
+                    <field name="required_approval_count"/>
+                    <field name="current_approval_count"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Disbursement Request Form View -->
+        <record id="view_zis_disbursement_request_form" model="ir.ui.view">
+            <field name="name">zis.disbursement.request.form</field>
+            <field name="model">zis.disbursement.request</field>
+            <field name="arch" type="xml">
+                <form string="Disbursement Request">
+                    <header>
+                        <button name="action_submit" type="object" string="Submit for Approval" 
+                                states="draft" class="btn-primary"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_user"/>
+                        <button name="action_approve_level_1" type="object" string="Approve Level 1" 
+                                states="pending_approval_1" 
+                                invisible="not (approval_level_1_id == uid and approval_level_1_status == 'pending')"
+                                class="btn-success"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_reject_level_1" type="object" string="Reject Level 1" 
+                                states="pending_approval_1" 
+                                invisible="not (approval_level_1_id == uid and approval_level_1_status == 'pending')"
+                                class="btn-danger"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_approve_level_2" type="object" string="Approve Level 2" 
+                                states="pending_approval_2" 
+                                invisible="not (approval_level_2_id == uid and approval_level_2_status == 'pending')"
+                                class="btn-success"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_reject_level_2" type="object" string="Reject Level 2" 
+                                states="pending_approval_2" 
+                                invisible="not (approval_level_2_id == uid and approval_level_2_status == 'pending')"
+                                class="btn-danger"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_approve_level_3" type="object" string="Approve Level 3" 
+                                states="pending_approval_3" 
+                                invisible="not (approval_level_3_id == uid and approval_level_3_status == 'pending')"
+                                class="btn-success"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_reject_level_3" type="object" string="Reject Level 3" 
+                                states="pending_approval_3" 
+                                invisible="not (approval_level_3_id == uid and approval_level_3_status == 'pending')"
+                                class="btn-danger"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_approve_level_4" type="object" string="Approve Level 4" 
+                                states="pending_approval_4" 
+                                invisible="not (approval_level_4_id == uid and approval_level_4_status == 'pending')"
+                                class="btn-success"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_reject_level_4" type="object" string="Reject Level 4" 
+                                states="pending_approval_4" 
+                                invisible="not (approval_level_4_id == uid and approval_level_4_status == 'pending')"
+                                class="btn-danger"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_approver"/>
+                        <button name="action_mark_paid" type="object" string="Mark as Paid" 
+                                states="approved" class="btn-primary"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_manager"/>
+                        <button name="action_reset_to_draft" type="object" string="Reset to Draft" 
+                                states="rejected" class="btn-default"
+                                groups="zis_intermediary_disbursement.group_zis_intermediary_manager"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,paid" 
+                               statusbar_colors='{"rejected":"red","approved":"blue"}'/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                        </div>
+                        <widget name="web_ribbon" title="ZIS Disbursement Request" bg_color="#FFD700"/>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="intermediary_id"/>
+                                <field name="partner_id" domain="[('supplier_rank', '>', 0)]"/>
+                                <field name="program_name"/>
+                            </group>
+                            <group>
+                                <field name="amount" widget="monetary"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="date_request"/>
+                                <field name="date_required"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Details">
+                                <group>
+                                    <field name="description" colspan="2"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Approval Workflow" groups="zis_intermediary_disbursement.group_zis_intermediary_approver">
+                                <group string="Approval Requirements">
+                                    <field name="required_approval_count"/>
+                                    <field name="current_approval_count"/>
+                                </group>
+                                <group string="Approval Status">
+                                    <group>
+                                        <group>
+                                            <field name="approval_level_1_id"/>
+                                            <field name="approval_level_1_date"/>
+                                            <field name="approval_level_1_status"/>
+                                        </group>
+                                    </group>
+                                    <group>
+                                        <group>
+                                            <field name="approval_level_2_id"/>
+                                            <field name="approval_level_2_date"/>
+                                            <field name="approval_level_2_status"/>
+                                        </group>
+                                    </group>
+                                    <group>
+                                        <group>
+                                            <field name="approval_level_3_id"/>
+                                            <field name="approval_level_3_date"/>
+                                            <field name="approval_level_3_status"/>
+                                        </group>
+                                    </group>
+                                    <group>
+                                        <group>
+                                            <field name="approval_level_4_id"/>
+                                            <field name="approval_level_4_date"/>
+                                            <field name="approval_level_4_status"/>
+                                        </group>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Attachments">
+                                <field name="attachment_ids" widget="many2many_binary" 
+                                       options="{'accepted_mime_types': 'application/pdf,image/*'}">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="create_date"/>
+                                        <field name="file_size"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View for Disbursement Requests -->
+        <record id="view_zis_disbursement_request_search" model="ir.ui.view">
+            <field name="name">zis.disbursement.request.search</field>
+            <field name="model">zis.disbursement.request</field>
+            <field name="arch" type="xml">
+                <search string="Search Disbursement Requests">
+                    <field name="name" string="Reference"/>
+                    <field name="intermediary_id"/>
+                    <field name="program_name"/>
+                    <field name="partner_id"/>
+                    <field name="state"/>
+                    <field name="amount"/>
+                    <field name="date_request"/>
+                    <filter name="draft_state" string="Draft" domain="[('state','=','draft')]"/>
+                    <filter name="submitted_state" string="Submitted" domain="[('state','=','submitted')]"/>
+                    <filter name="pending_approval_state" string="Pending Approval" domain="[('state','in',['pending_approval_1','pending_approval_2','pending_approval_3','pending_approval_4'])]"/>
+                    <filter name="approved_state" string="Approved" domain="[('state','=','approved')]"/>
+                    <filter name="paid_state" string="Paid" domain="[('state','=','paid')]"/>
+                    <separator/>
+                    <filter name="my_requests" string="My Requests" domain="[('create_uid','=',uid)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="State" name="group_by_state" domain="[]" context="{'group_by':'state'}"/>
+                        <filter string="Intermediary" name="group_by_intermediary" domain="[]" context="{'group_by':'intermediary_id'}"/>
+                        <filter string="Request Month" name="group_by_month" domain="[]" context="{'group_by':'date_request:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action for Disbursement Requests -->
+        <record id="action_zis_disbursement_requests" model="ir.actions.act_window">
+            <field name="name">Disbursement Requests</field>
+            <field name="res_model">zis.disbursement.request</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="domain">[]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first disbursement request!
+                </p><p>
+                    Submit requests to disburse ZIS funds through intermediary institutions.
+                    Requests must go through the appropriate approval workflow based on amount and intermediary tier.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

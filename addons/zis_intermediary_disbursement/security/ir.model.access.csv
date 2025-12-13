@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_zis_intermediary_institution_manager,zis.intermediary.institution.manager,model_zis_intermediary_institution,base.group_system,1,1,1,1
+access_zis_intermediary_institution_user,zis.intermediary.institution.user,model_zis_intermediary_institution,base.group_user,1,1,1,0
+access_zis_disbursement_request_manager,zis.disbursement.request.manager,model_zis_disbursement_request,base.group_system,1,1,1,1
+access_zis_disbursement_request_user,zis.disbursement.request.user,model_zis_disbursement_request,base.group_user,1,1,1,0
+access_zis_approval_level_manager,zis.approval.level.manager,model_zis_approval_level,base.group_system,1,1,1,1
+access_zis_approval_level_user,zis.approval.level.user,model_zis_approval_level,base.group_user,1,0,0,0
+access_zis_approval_matrix_manager,zis.approval.matrix.manager,model_zis_approval_matrix,base.group_system,1,1,1,1
+access_zis_approval_matrix_user,zis.approval.matrix.user,model_zis_approval_matrix,base.group_user,1,0,0,0

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Enhanced Demo Disbursement Requests with Accounting Integration -->
+        
+        <!-- First disbursement request with accounting integration -->
+        <record id="demo_disbursement_request_1" model="zis.disbursement.request">
+            <field name="intermediary_id" ref="demo_intermediary_institution_1"/>
+            <field name="program_name">Program Beasiswa Anak Yatim (Updated)</field>
+            <field name="amount">75000000</field>
+            <field name="date_request">2025-05-15</field>
+            <field name="date_required">2025-06-01</field>
+            <field name="description">Distribusi zakat untuk biaya pendidikan anak-anak yatim di wilayah DKI Jakarta (Updated)</field>
+            <field name="state">approved</field>
+            <field name="journal_id" ref="zis_demo.journal_amanah_disbursements"/>
+            <field name="account_id" ref="zis_demo.account_distribusi_zakat"/>
+        </record>
+
+        <!-- Second disbursement request with accounting integration -->
+        <record id="demo_disbursement_request_2" model="zis.disbursement.request">
+            <field name="intermediary_id" ref="demo_intermediary_institution_2"/>
+            <field name="program_name">Program Pemberdayaan Ekonomi Umat (Updated)</field>
+            <field name="amount">150000000</field>
+            <field name="date_request">2025-06-10</field>
+            <field name="date_required">2025-07-01</field>
+            <field name="description">Distribusi zakat untuk modal usaha produktif bagi mustahik di wilayah Jawa Tengah (Updated)</field>
+            <field name="state">pending_approval_3</field>
+            <field name="journal_id" ref="zis_demo.journal_amanah_disbursements"/>
+            <field name="account_id" ref="zis_demo.account_distribusi_zakat"/>
+        </record>
+
+        <!-- Third disbursement request with accounting integration -->
+        <record id="demo_disbursement_request_3" model="zis.disbursement.request">
+            <field name="intermediary_id" ref="demo_intermediary_institution_3"/>
+            <field name="program_name">Penyaluran Zakat Ramadhan (Updated)</field>
+            <field name="amount">250000000</field>
+            <field name="date_request">2025-03-20</field>
+            <field name="date_required">2025-04-01</field>
+            <field name="date_disbursed">2025-04-02</field>
+            <field name="description">Penyaluran zakat fitrah dan zakat maal menjelang bulan suci Ramadhan (Updated)</field>
+            <field name="state">paid</field>
+            <field name="journal_id" ref="zis_demo.journal_amanah_disbursements"/>
+            <field name="account_id" ref="zis_demo.account_distribusi_zakat"/>
+        </record>
+        
+        <!-- Additional demo disbursement request with paid status for accounting entry -->
+        <record id="demo_disbursement_request_4" model="zis.disbursement.request">
+            <field name="name">ZIS-DR-00004</field>
+            <field name="intermediary_id" ref="demo_intermediary_institution_2"/>
+            <field name="program_name">Program Pengembangan Masjid</field>
+            <field name="amount">45000000</field>
+            <field name="date_request">2025-04-10</field>
+            <field name="date_required">2025-05-01</field>
+            <field name="date_disbursed">2025-04-20</field>
+            <field name="description">Distribusi zakat untuk pembangunan dan pengembangan sarana ibadah</field>
+            <field name="state">paid</field>
+            <field name="journal_id" ref="zis_demo.journal_amanah_disbursements"/>
+            <field name="account_id" ref="zis_demo.account_distribusi_zakat"/>
+        </record>
+        
+        <!-- Another disbursement request with pending payment -->
+        <record id="demo_disbursement_request_5" model="zis.disbursement.request">
+            <field name="name">ZIS-DR-00005</field>
+            <field name="intermediary_id" ref="demo_intermediary_institution_1"/>
+            <field name="program_name">Program Penyaluran Zakat Fitrah</field>
+            <field name="amount">120000000</field>
+            <field name="date_request">2025-03-01</field>
+            <field name="date_required">2025-04-01</field>
+            <field name="date_disbursed" eval="False"/>
+            <field name="description">Penyaluran zakat fitrah untuk mustahik di wilayah Banten</field>
+            <field name="state">approved</field>
+            <field name="journal_id" ref="zis_demo.journal_amanah_disbursements"/>
+            <field name="account_id" ref="zis_demo.account_distribusi_zakat"/>
+        </record>
+        
+        <!-- Demo disbursement request with physical approval requirements -->
+        <record id="demo_disbursement_request_6" model="zis.disbursement.request">
+            <field name="name">ZIS-DR-00006</field>
+            <field name="intermediary_id" ref="demo_intermediary_institution_3"/>
+            <field name="program_name">Program Bantuan Bencana Alam</field>
+            <field name="amount">85000000</field>
+            <field name="date_request">2025-06-15</field>
+            <field name="date_required">2025-07-01</field>
+            <field name="date_disbursed" eval="False"/>
+            <field name="description">Bantuan rehabilitasi pasca bencana alam berupa zakat dan infak</field>
+            <field name="state">pending_approval_2</field>
+            <field name="require_physical_approval_1">True</field>
+            <field name="require_physical_approval_2">True</field>
+            <field name="physical_approval_1_status">approved</field>
+            <field name="physical_approval_1_date">2025-06-16</field>
+            <field name="journal_id" ref="zis_demo.journal_amanah_disbursements"/>
+            <field name="account_id" ref="zis_demo.account_distribusi_zakat"/>
+        </record>
+        
+    </data>
+</odoo>

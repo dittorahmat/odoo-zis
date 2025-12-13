@@ -313,6 +313,149 @@ Untuk monitoring arus kas dana ZIS:
    - Tambahkan kategori seperti `Fakir`, `Miskin`, `Mualaf`, dll
 2. **Gunakan Kategori ini dalam laporan** untuk memantau distribusi sesuai kriteria syariah
 
+### 5.4 Penyaluran Melalui Lembaga Perantara (Workflow Approval)
+
+Berbeda dengan charity biasa, penyaluran ZIS dapat dilakukan melalui lembaga perantara untuk meningkatkan efisiensi dan keahlian dalam distribusi. Proses ini membutuhkan workflow approval dan dokumentasi tambahan untuk menjaga akuntabilitas dan transparansi.
+
+**A. Persiapan Dokumen**
+- Proposal program dari lembaga perantara
+- Anggaran dan rencana pelaksanaan
+- Dokumentasi legalitas lembaga perantara
+- Surat perjanjian kerjasama (MOU)
+- Laporan pelaksanaan sebelumnya (jika pernah bekerjasama)
+
+**B. Klasifikasi Lembaga Perantara**
+- **Tier 1**: Lembaga besar dengan track record baik dan sertifikasi (approval: 2 level)
+- **Tier 2**: Lembaga menengah dengan track record cukup baik (approval: 3 level)
+- **Tier 3**: Lembaga baru/kecil atau lembaga pertama kali bekerjasama (approval: 4 level)
+
+**C. Workflow Approval Berdasarkan Jumlah Dana dan Reputasi Lembaga**
+
+**Approval Matrix berdasarkan Jumlah Dana:**
+- **Transaksi < Rp 50.000.000**: Maksimal 2 approval (Penyelia ZIS + Manajemen Operasional)
+- **Transaksi Rp 50.000.000 - Rp 200.000.000**: Minimal 3 approval (Penyelia ZIS + Manajemen + Komite Supervisi)
+- **Transaksi > Rp 200.000.000**: Maksimal 4 approval (Penyelia + Manajemen + Komite Supervisi + Dewan Pengawas Syariah)
+
+**Approval Matrix berdasarkan Klasifikasi Lembaga:**
+- **Tier 1**: Minimal 2 approval (Penyelia ZIS + Manajemen Operasional)
+- **Tier 2**: Minimal 3 approval (Penyelia ZIS + Manajemen + Komite Supervisi)
+- **Tier 3**: Wajib 4 approval (Penyelia + Manajemen + Komite Supervisi + Dewan Pengawas Syariah)
+
+**Langkah-langkah Workflow Approval:**
+1. Pembuatan draft payment request di Odoo
+2. Approval tahap 1: Penyelia ZIS (verifikasi kelengkapan dokumen)
+3. Approval tahap 2: Manajemen operasional (verifikasi anggaran dan kebijakan)
+4. Approval tahap 3: Komite supervisi (verifikasi kepatuhan dan efisiensi)
+5. Approval tahap 4: Dewan pengawas syariah (verifikasi kepatuhan syariah)
+6. Proses pembayaran setelah semua approval selesai
+
+**D. Implementasi di Odoo:**
+
+**1. Konfigurasi Jurnal Khusus:**
+- Akses menu: `Accounting > Configuration > Journals > Create`
+- Buat jurnal baru dengan nama: `ZIS Intermediary Disbursements`
+- Jenis jurnal: `Purchase` atau `Miscellaneous` (tergantung preferensi)
+- Kaitkan dengan akun kas/bank yang digunakan untuk pembayaran ke lembaga perantara
+- Aktifkan fitur "Allow Cancel on Posted Entries" jika diperlukan untuk revisi
+
+**2. Konfigurasi Purchase Order Workflow:**
+- Akses menu: `Purchase > Configuration > Settings`
+- Aktifkan "Purchase Approval Workflow"
+- Konfigurasi approval limits berdasarkan jumlah transaksi
+- Gunakan fitur "Approve Automatically When Amount is Lower Than" untuk transaksi kecil
+- Atur approval matrix di `Purchase > Configuration > Approval Rules`
+
+**3. Approval Matrix Berdasarkan Nilai Transaksi:**
+- Akses menu: `Purchase > Configuration > Approval Rules`
+- Buat aturan approval berdasarkan rentang nilai:
+  - < Rp 50.000.000: Hanya persetujuan manajer
+  - Rp 50.000.000 - Rp 200.000.000: Persetujuan manajer + direktur
+  - > Rp 200.000.000: Persetujuan manajer + direktur + dewan pengawas
+
+**4. Dokumentasi dalam Sistem:**
+- Gunakan fitur attachment Odoo untuk mengupload kontrak kerjasama
+- Gunakan field description untuk mencantumkan nomor MOU dan tanggal
+- Tambahkan custom fields jika diperlukan untuk melacak status pelaporan dari lembaga perantara
+
+**5. Custom Module (Opsional):**
+- Jika organisasi memiliki kemampuan IT, dapat dikembangkan custom module untuk approval workflow yang lebih kompleks
+- Module dapat mencakup fitur penilaian lembaga perantara (scoring system)
+- Integrasi dengan sistem dokumentasi eksternal jika diperlukan
+
+**E. Dokumentasi Tambahan**
+
+**1. Dokumen Prasyarat Kerjasama:**
+- Surat perjanjian kerjasama (MOU) yang ditandatangani kedua belah pihak
+- Dokumen legalitas lembaga perantara (izin operasional, NPWP, SK Pengurus, dll)
+- Proposal program distribusi dari lembaga perantara
+- Rencana anggaran biaya (RAB) untuk program yang akan dilaksanakan
+- Laporan pelaksanaan program sebelumnya (jika pernah bekerjasama)
+
+**2. Dokumen Transaksi:**
+- Purchase order sebagai dasar pembayaran
+- Bukti transfer dana ke lembaga perantara
+- Kontrak pelaksanaan program distribusi
+- Laporan penggunaan dana dari lembaga perantara
+- Laporan pelaksanaan program distribusi (termasuk daftar mustahik dan jumlah bantuan)
+
+**3. Dokumentasi dalam Sistem Odoo:**
+- Gunakan fitur attachment untuk mengupload semua dokumen pendukung ke dalam purchase order
+- Gunakan field notes/description untuk mencantumkan nomor MOU, tanggal, dan periode berlaku
+- Gunakan custom fields (jika tersedia) untuk melacak tanggal laporan pertanggungjawaban
+- Gunakan tags untuk mengkategorisasi jenis program atau wilayah distribusi
+
+**4. Sistem Pelacakan dan Audit:**
+- Sistem pelacakan distribusi (tracking report) per lembaga perantara
+- Audit internal antar-lembaga melalui sampling atau kunjungan lapangan
+- Sistem rating/peringkat untuk lembaga perantara berdasarkan kinerja
+- Jadwal pelaporan periodik (bulanan, triwulanan, tahunan) dari lembaga perantara
+
+**5. Best Practices Verifikasi Lembaga Perantara:**
+- Lakukan due diligence menyeluruh sebelum menjalin kerjasama pertama
+- Evaluasi kinerja lembaga perantara secara periodik (minimal tahunan)
+- Buat checklist standar verifikasi: legalitas, transparansi laporan, cakupan distribusi
+- Kembangkan sistem rating berbasis kinerja dan kepatuhan syariah
+- Lakukan kunjungan lapangan secara berkala untuk memverifikasi distribusi langsung ke mustahik
+- Bangun kerjasama jangka panjang dengan lembaga yang terbukti kredibel dan efektif
+- Terapkan prinsip "trust but verify" - berikan kepercayaan namun tetap lakukan pengawasan
+- Buat standar operasional prosedur (SOP) kerjasama yang disepakati bersama lembaga perantara
+
+### 5.5 Contoh Kasus: Penyaluran Zakat Melalui Lembaga Perantara
+
+**Studi Kasus: Penyaluran Zakat Produktif Melalui Lembaga "Bina Ummat Mandiri"**
+
+Lembaga ZIS "Rahmatan Lil Alamin" ingin menyalurkan dana zakat sebesar Rp 150.000.000 melalui lembaga perantara "Bina Ummat Mandiri" untuk program zakat produktif berupa bantuan usaha mikro bagi mustahik.
+
+**Langkah-Langkah Implementasi:**
+
+**1. Persiapan Dokumen:**
+- Cek klasifikasi lembaga: "Bina Ummat Mandiri" termasuk Tier 2 (sudah pernah bekerjasama sebelumnya dengan hasil baik)
+- Periksa legalitas: Surat keterangan operasional, NPWP, struktur kepengurusan
+- Verifikasi proposal: Rencana program zakat produktif, target mustahik, dan mekanisme pendampingan
+
+**2. Proses Approval:**
+- Nilai transaksi: Rp 150.000.000 (masuk kategori Rp 50M - Rp 200M)
+- Klasifikasi lembaga: Tier 2
+- Kebutuhan approval: 3 level (Penyelia ZIS + Manajemen + Komite Supervisi)
+
+**3. Implementasi di Odoo:**
+- Buat Purchase Order dengan supplier "Bina Ummat Mandiri"
+- Gunakan jurnal "ZIS Intermediary Disbursements"
+- Upload dokumen MOU dan proposal program sebagai attachment
+- Atur approval sequence sesuai matrix
+
+**4. Eksekusi Pembayaran:**
+- Setelah semua approval selesai, lakukan pembayaran melalui jurnal yang telah ditentukan
+- Simpan bukti transfer sebagai dokumentasi
+- Catat nomor MOU dan tanggal pelaksanaan di deskripsi transaksi
+
+**5. Monitoring dan Evaluasi:**
+- Tetapkan jadwal pelaporan dari lembaga perantara (misal: 3 bulan sekali)
+- Lakukan sampling lapangan untuk verifikasi distribusi
+- Evaluasi kinerja lembaga untuk kerjasama berikutnya
+
+Dengan pendekatan ini, lembaga ZIS dapat memastikan bahwa dana zakat disalurkan secara efektif dan akuntabel melalui lembaga perantara yang terpercaya.
+
 ---
 
 ## 6. Laporan dan Transparansi
@@ -677,6 +820,35 @@ SALDO DANA ZAKAT:
 - Terlibatkan Dewan Pengawas Syariah dalam pengelolaan dana amanah
 - Pastikan distribusi sesuai dengan kriteria mustahik yang ditentukan
 - Dokumentasikan kepatuhan terhadap prinsip syariah
+
+### 10.8 Akuntansi untuk Penyaluran Melalui Lembaga Perantara
+
+Dalam praktiknya, ZIS sering disalurkan melalui lembaga perantara untuk meningkatkan efisiensi distribusi. Dari perspektif PSAK 409, penyaluran melalui lembaga perantara tetap merupakan distribusi amanah yang harus dicatat sebagai pengurangan kewajiban distribusi.
+
+**A. Perlakuan Akuntansi:**
+- Penyaluran dana ke lembaga perantara tetap diklasifikasikan sebagai **pengeluaran amanah**, bukan pengeluaran operasional
+- Akun yang digunakan: `Beban Distribusi Zakat/Infak/Shodaqoh` (500001-500003)
+- Kewajiban distribusi tetap berkurang saat dana disalurkan ke lembaga perantara
+- Dana yang disalurkan tetap merupakan amanah dan tidak berpindah kepemilikan
+
+**B. Jurnal Transaksi untuk Penyaluran Melalui Perantara:**
+```
+Dr. Beban Distribusi Zakat (500001)     Rp X,XXX,XXX
+    Cr. Kas Amanah Zakat (110002)           Rp X,XXX,XXX
+    Cr. Zakat yang Harus Didistribusikan (210001)    Rp X,XXX,XXX  [negatif untuk mengurangi kewajiban]
+```
+
+**Catatan:** Penggunaan dana oleh lembaga perantara menjadi tanggung jawab lembaga perantara tersebut terhadap mustahik, tetapi dari sisi lembaga ZIS, kewajiban distribusi telah dipenuhi.
+
+**C. Dokumentasi Khusus:**
+- Kontrak kerjasama yang menyatakan bahwa lembaga perantara menjadi perpanjangan tangan lembaga ZIS
+- Laporan pertanggungjawaban dari lembaga perantara sebagai bukti penyaluran sesungguhnya kepada mustahik
+- Sertifikat penyaluran dari lembaga perantara yang menyatakan bahwa dana telah disalurkan sesuai prinsip syariah
+
+**D. Pengungkapan dalam Laporan Keuangan:**
+- Laporan keuangan harus mengungkapkan jumlah dana yang disalurkan melalui lembaga perantara
+- Harus menjelaskan kriteria pemilihan lembaga perantara
+- Harus menyatakan bahwa meskipun melalui perantara, distribusi tetap dianggap sebagai pemenuhan kewajiban amanah
 
 Dengan implementasi PSAK 409 dalam sistem Odoo, lembaga ZIS dapat memastikan bahwa pengelolaan dana amanah dilakukan secara profesional, transparan, dan sesuai dengan standar akuntansi Indonesia serta prinsip syariah.
 

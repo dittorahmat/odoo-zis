@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Approval Matrix List View -->
+        <record id="view_zis_approval_matrix_list" model="ir.ui.view">
+            <field name="name">zis.approval.matrix.list</field>
+            <field name="model">zis.approval.matrix</field>
+            <field name="arch" type="xml">
+                <list string="ZIS Approval Matrix Configuration">
+                    <field name="name"/>
+                    <field name="amount_range"/>
+                    <field name="intermediary_tier"/>
+                    <field name="required_approval_count"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Approval Matrix Form View -->
+        <record id="view_zis_approval_matrix_form" model="ir.ui.view">
+            <field name="name">zis.approval.matrix.form</field>
+            <field name="model">zis.approval.matrix</field>
+            <field name="arch" type="xml">
+                <form string="ZIS Approval Matrix Configuration">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="amount_range"/>
+                                <field name="min_amount" invisible="amount_range != 'custom'"/>
+                                <field name="max_amount" invisible="amount_range != 'custom'"/>
+                            </group>
+                            <group>
+                                <field name="intermediary_tier"/>
+                                <field name="required_approval_count"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <group string="Physical Approval Requirements">
+                            <field name="require_physical_approval_1"/>
+                            <field name="require_physical_approval_2"/>
+                            <field name="require_physical_approval_3"/>
+                            <field name="require_physical_approval_4"/>
+                        </group>
+                        <group string="Rule Description">
+                            <field name="name" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_zis_approval_matrix_search" model="ir.ui.view">
+            <field name="name">zis.approval.matrix.search</field>
+            <field name="model">zis.approval.matrix</field>
+            <field name="arch" type="xml">
+                <search string="Search Approval Matrix">
+                    <field name="amount_range"/>
+                    <field name="intermediary_tier"/>
+                    <field name="required_approval_count"/>
+                    <field name="require_physical_approval_1"/>
+                    <field name="require_physical_approval_2"/>
+                    <field name="require_physical_approval_3"/>
+                    <field name="require_physical_approval_4"/>
+                    <filter name="active_rules" string="Active Rules" domain="[('active','=',True)]"/>
+                    <filter name="inactive_rules" string="Inactive Rules" domain="[('active','=',False)]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Window -->
+        <record id="action_zis_approval_matrix" model="ir.actions.act_window">
+            <field name="name">Approval Matrix Configuration</field>
+            <field name="res_model">zis.approval.matrix</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Configure approval matrix rules!
+                </p><p>
+                    Set approval requirements based on transaction amount and intermediary tier.
+                    Rules with active status will be used in disbursement requests.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Item for Approval Matrix -->
+        <menuitem id="menu_zis_approval_matrix"
+                  name="Approval Matrix"
+                  parent="menu_zis_intermediary_root"
+                  action="action_zis_approval_matrix"
+                  sequence="30"
+                  groups="account.group_account_manager"/>
+
+    </data>
+</odoo>

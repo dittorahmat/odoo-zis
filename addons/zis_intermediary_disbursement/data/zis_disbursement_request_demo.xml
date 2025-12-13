@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Disbursement Requests -->
+        <record id="demo_disbursement_request_1" model="zis.disbursement.request">
+            <field name="name">ZIS-DR-00001</field>
+            <field name="intermediary_id" ref="demo_intermediary_institution_1"/>
+            <field name="program_name">Program Beasiswa Anak Yatim</field>
+            <field name="amount">75000000</field>
+            <field name="date_request">2025-05-15</field>
+            <field name="date_required">2025-06-01</field>
+            <field name="description">Distribusi zakat untuk biaya pendidikan anak-anak yatim di wilayah DKI Jakarta</field>
+            <field name="state">approved</field>
+        </record>
+
+        <record id="demo_disbursement_request_2" model="zis.disbursement.request">
+            <field name="name">ZIS-DR-00002</field>
+            <field name="intermediary_id" ref="demo_intermediary_institution_2"/>
+            <field name="program_name">Program Pemberdayaan Ekonomi Umat</field>
+            <field name="amount">150000000</field>
+            <field name="date_request">2025-06-10</field>
+            <field name="date_required">2025-07-01</field>
+            <field name="description">Distribusi zakat untuk modal usaha produktif bagi mustahik di wilayah Jawa Tengah</field>
+            <field name="state">pending_approval_3</field>
+        </record>
+
+        <record id="demo_disbursement_request_3" model="zis.disbursement.request">
+            <field name="name">ZIS-DR-00003</field>
+            <field name="intermediary_id" ref="demo_intermediary_institution_3"/>
+            <field name="program_name">Penyaluran Zakat Ramadhan</field>
+            <field name="amount">250000000</field>
+            <field name="date_request">2025-03-20</field>
+            <field name="date_required">2025-04-01</field>
+            <field name="description">Penyaluran zakat fitrah dan zakat maal menjelang bulan suci Ramadhan</field>
+            <field name="state">paid</field>
+        </record>
+    </data>
+</odoo>

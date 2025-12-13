@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Default Approval Rules -->
+        <!-- Tier 1 Rules -->
+        <record id="matrix_tier1_under50m" model="zis.approval.matrix">
+            <field name="amount_range">under_50m</field>
+            <field name="intermediary_tier">tier1</field>
+            <field name="required_approval_count">2</field>
+        </record>
+
+        <record id="matrix_tier1_50mto200m" model="zis.approval.matrix">
+            <field name="amount_range">50m_to_200m</field>
+            <field name="intermediary_tier">tier1</field>
+            <field name="required_approval_count">3</field>
+        </record>
+
+        <record id="matrix_tier1_over200m" model="zis.approval.matrix">
+            <field name="amount_range">over_200m</field>
+            <field name="intermediary_tier">tier1</field>
+            <field name="required_approval_count">4</field>
+        </record>
+
+        <!-- Tier 2 Rules -->
+        <record id="matrix_tier2_under50m" model="zis.approval.matrix">
+            <field name="amount_range">under_50m</field>
+            <field name="intermediary_tier">tier2</field>
+            <field name="required_approval_count">3</field>
+        </record>
+
+        <record id="matrix_tier2_50mto200m" model="zis.approval.matrix">
+            <field name="amount_range">50m_to_200m</field>
+            <field name="intermediary_tier">tier2</field>
+            <field name="required_approval_count">3</field>
+        </record>
+
+        <record id="matrix_tier2_over200m" model="zis.approval.matrix">
+            <field name="amount_range">over_200m</field>
+            <field name="intermediary_tier">tier2</field>
+            <field name="required_approval_count">4</field>
+        </record>
+
+        <!-- Tier 3 Rules -->
+        <record id="matrix_tier3_under50m" model="zis.approval.matrix">
+            <field name="amount_range">under_50m</field>
+            <field name="intermediary_tier">tier3</field>
+            <field name="required_approval_count">4</field>
+        </record>
+
+        <record id="matrix_tier3_50mto200m" model="zis.approval.matrix">
+            <field name="amount_range">50m_to_200m</field>
+            <field name="intermediary_tier">tier3</field>
+            <field name="required_approval_count">4</field>
+        </record>
+
+        <record id="matrix_tier3_over200m" model="zis.approval.matrix">
+            <field name="amount_range">over_200m</field>
+            <field name="intermediary_tier">tier3</field>
+            <field name="required_approval_count">4</field>
+        </record>
+    </data>
+</odoo>

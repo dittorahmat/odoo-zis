@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Approval Levels -->
+        <record id="demo_approval_level_1" model="zis.approval.level">
+            <field name="name">Penyelia ZIS</field>
+            <field name="sequence">1</field>
+            <field name="description">ZIS Supervisor who verifies completeness of documents</field>
+        </record>
+
+        <record id="demo_approval_level_2" model="zis.approval.level">
+            <field name="name">Manajemen Operasional</field>
+            <field name="sequence">2</field>
+            <field name="description">Operational Management verifying budget and policy compliance</field>
+        </record>
+
+        <record id="demo_approval_level_3" model="zis.approval.level">
+            <field name="name">Komite Supervisi</field>
+            <field name="sequence">3</field>
+            <field name="description">Supervision Committee verifying compliance and efficiency</field>
+        </record>
+
+        <record id="demo_approval_level_4" model="zis.approval.level">
+            <field name="name">Dewan Pengawas Syariah</field>
+            <field name="sequence">4</field>
+            <field name="description">Syariah Supervisory Board verifying syariah compliance</field>
+        </record>
+
+    </data>
+</odoo>

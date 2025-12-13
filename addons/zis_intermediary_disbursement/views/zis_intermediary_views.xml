@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Intermediary Institution List View -->
+        <record id="view_zis_intermediary_institution_list" model="ir.ui.view">
+            <field name="name">zis.intermediary.institution.list</field>
+            <field name="model">zis.intermediary.institution</field>
+            <field name="arch" type="xml">
+                <list string="Intermediary Institutions">
+                    <field name="name"/>
+                    <field name="tier"/>
+                    <field name="status"/>
+                    <field name="performance_score"/>
+                    <field name="active"/>
+                    <field name="last_evaluation_date"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Intermediary Institution Form View -->
+        <record id="view_zis_intermediary_institution_form" model="ir.ui.view">
+            <field name="name">zis.intermediary.institution.form</field>
+            <field name="model">zis.intermediary.institution</field>
+            <field name="arch" type="xml">
+                <form string="Intermediary Institution">
+                    <header>
+                        <field name="status" widget="statusbar" statusbar_visible="active,suspended,deactivated"/>
+                    </header>
+                    <sheet>
+                        <div class="o_form_sheet_bg" style="position: relative;">
+                            <div class="oe_ribbon oe_left oe_blue">
+                                <h2>ZIS Intermediary</h2>
+                            </div>
+                        </div>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_disbursement_requests" 
+                                    type="object" 
+                                    class="oe_stat_button" 
+                                    icon="fa-files-o">
+                                <field name="name" invisible="1"/>
+                                <div class="o_form_field o_stat_info">
+                                    <span class="o_stat_text">Disbursement</span>
+                                    <span class="o_stat_text">Requests</span>
+                                </div>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="tier"/>
+                                <field name="status"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="contact_person"/>
+                                <field name="phone"/>
+                                <field name="email"/>
+                                <field name="mou_attached"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="General Information">
+                                <group>
+                                    <field name="description" colspan="2"/>
+                                </group>
+                                <group string="Address">
+                                    <field name="address" colspan="2"/>
+                                </group>
+                            </page>
+
+                            <page string="Documents">
+                                <group>
+                                    <field name="legal_docs" filename="legal_docs_name"/>
+                                    <field name="legal_docs_name" invisible="1"/>
+                                </group>
+                            </page>
+
+                            <page string="Performance">
+                                <group>
+                                    <field name="last_evaluation_date"/>
+                                    <field name="performance_score"/>
+                                    <field name="total_disbursed" widget="monetary"/>
+                                </group>
+                            </page>
+
+                            <page string="Disbursement Requests">
+                                <field name="disbursement_request_ids">
+                                    <list string="Disbursement Requests">
+                                        <field name="name"/>
+                                        <field name="program_name"/>
+                                        <field name="amount" widget="monetary"/>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="date_request"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+
+                        <group>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Basic Search View for Intermediary Institutions -->
+        <record id="view_zis_intermediary_institution_search" model="ir.ui.view">
+            <field name="name">zis.intermediary.institution.search.basic</field>
+            <field name="model">zis.intermediary.institution</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="tier"/>
+                    <field name="status"/>
+                    <filter name="active_status" string="Active" domain="[('status','=','active')]"/>
+                    <filter name="suspended_status" string="Suspended" domain="[('status','=','suspended')]"/>
+                </search>
+            </field>
+        </record>
+
+    </data>
+</odoo>
