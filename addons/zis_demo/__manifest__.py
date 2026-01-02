@@ -1,6 +1,6 @@
 {
     'name': 'ZIS Demo Data',
-    'version': '1.5',
+    'version': '3.5',
     'category': 'Accounting',
     'summary': 'Demo data for ZIS (Zakat, Infak, Shodaqoh) accounting',
     'description': """
@@ -22,6 +22,7 @@ This module provides sample data to demonstrate the flow of ZIS operations:
         'data/accounts_demo.xml',
         'data/journals_demo.xml',
         'data/partners_demo.xml',
+        'data/invoices_demo_simple.xml',
         'data/res_company_currency_data.xml',
     ],
     'demo': [

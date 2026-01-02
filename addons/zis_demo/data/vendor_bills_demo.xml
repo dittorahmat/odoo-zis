@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- PSAK 409 Compliant Vendor Bills for ZIS Distribution Expenses -->
+
+        <!-- Vendor Bill for Distribution Transportation Cost -->
+        <record id="vendor_bill_transport" model="account.move">
+            <field name="name">BILL/ZIS/TRANS/001</field>
+            <field name="move_type">entry</field>
+            <field name="partner_id" ref="partner_vendor_1"/> <!-- CV. Pembangunan Umat -->
+            <field name="date" eval="time.strftime('%Y-%m-25')"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="journal_id" ref="journal_ops_bank"/> <!-- Operational Bank Journal -->
+            <field name="ref">Zakat Distribution Transportation</field>
+            <field name="narration">Transportation cost for distributing zakat to recipients. This is an operational expense, not a reduction of amanah funds.</field>
+        </record>
+
+        <record id="vendor_bill_transport_line_1" model="account.move.line">
+            <field name="name">Transportation Cost for Zakat Distribution</field>
+            <field name="move_id" ref="vendor_bill_transport"/>
+            <field name="account_id" ref="account_beban_distribusi_zakat"/> <!-- Beban Distribusi Zakat -->
+            <field name="debit">500000</field>
+            <field name="credit">0</field>
+            <field name="quantity">1</field>
+            <field name="price_unit">500000</field>
+        </record>
+
+        <record id="vendor_bill_transport_line_2" model="account.move.line">
+            <field name="name">Bank Payment for Transportation</field>
+            <field name="move_id" ref="vendor_bill_transport"/>
+            <field name="account_id" ref="account_bank_amil"/> <!-- Rekening Operasional Amil -->
+            <field name="debit">0</field>
+            <field name="credit">500000</field>
+            <field name="quantity">1</field>
+            <field name="price_unit">500000</field>
+        </record>
+
+        <!-- Vendor Bill for Distribution Administrative Cost -->
+        <record id="vendor_bill_admin" model="account.move">
+            <field name="name">BILL/ZIS/ADMIN/001</field>
+            <field name="move_type">entry</field>
+            <field name="partner_id" ref="partner_vendor_1"/> <!-- CV. Pembangunan Umat -->
+            <field name="date" eval="time.strftime('%Y-%m-26')"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="journal_id" ref="journal_ops_bank"/> <!-- Operational Bank Journal -->
+            <field name="ref">Zakat Distribution Administration</field>
+            <field name="narration">Administrative cost for distributing zakat to recipients. This is an operational expense, not a reduction of amanah funds.</field>
+        </record>
+
+        <record id="vendor_bill_admin_line_1" model="account.move.line">
+            <field name="name">Administrative Cost for Zakat Distribution</field>
+            <field name="move_id" ref="vendor_bill_admin"/>
+            <field name="account_id" ref="account_beban_distribusi_zakat"/> <!-- Beban Distribusi Zakat -->
+            <field name="debit">300000</field>
+            <field name="credit">0</field>
+            <field name="quantity">1</field>
+            <field name="price_unit">300000</field>
+        </record>
+
+        <record id="vendor_bill_admin_line_2" model="account.move.line">
+            <field name="name">Bank Payment for Administration</field>
+            <field name="move_id" ref="vendor_bill_admin"/>
+            <field name="account_id" ref="account_bank_amil"/> <!-- Rekening Operasional Amil -->
+            <field name="debit">0</field>
+            <field name="credit">300000</field>
+            <field name="quantity">1</field>
+            <field name="price_unit">300000</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Simple PSAK 409 Compliant Receipts for ZIS Donations -->
+
+        <!-- Receipt for Zakat Donation -->
+        <record id="receipt_zakat_donor_1" model="account.move">
+            <field name="name">RCT/ZIS/ZAKAT/001</field>
+            <field name="move_type">entry</field>
+            <field name="date" eval="time.strftime('%Y-%m-20')"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="journal_id" ref="zis_demo.journal_amanah_cash"/>
+            <field name="ref">Zakat Donation Receipt</field>
+            <field name="narration">Zakat received from donor as amanah (trust) to be distributed according to PSAK 409 standards. This is not organizational income.</field>
+        </record>
+
+        <record id="receipt_zakat_donor_1_line_1" model="account.move.line">
+            <field name="name">Zakat Donation</field>
+            <field name="move_id" ref="receipt_zakat_donor_1"/>
+            <field name="account_id" ref="zis_demo.account_distribusi_zakat"/>
+            <field name="debit">2000000</field>
+            <field name="credit">0</field>
+        </record>
+
+        <record id="receipt_zakat_donor_1_line_2" model="account.move.line">
+            <field name="name">Cash Receipt for Zakat</field>
+            <field name="move_id" ref="receipt_zakat_donor_1"/>
+            <field name="account_id" ref="zis_demo.account_cash_amanah"/>
+            <field name="debit">0</field>
+            <field name="credit">2000000</field>
+        </record>
+    </data>
+</odoo>

@@ -107,6 +107,18 @@ Install and configure Odoo with Base Accounting Kit module for ZIS (Zakat, Infak
 - **[COMPLETED]** Added activity scheduling for each approval level to ensure proper notifications through Odoo's activity system
 - **[COMPLETED]** Addressed constraint violations related to partner_id dependency when handling user deletions
 - **[COMPLETED]** Updated assignment algorithm to properly assign different users to different approval levels based on rotation and uniqueness requirements
+- **[COMPLETED]** Identified persistent "The entry is not balanced" error in XML data files
+- **[COMPLETED]** Temporarily removed problematic XML files (invoices_demo.xml, vendor_bills_demo.xml) from manifest
+- **[COMPLETED]** Created alternative Python scripts for creating invoices and vendor bills programmatically
+- **[COMPLETED]** Successfully installed ZIS Demo module without invoice/vendor bill errors
+- **[COMPLETED]** Updated module version to 2.6 to reflect changes
+- **[COMPLETED]** Restarted Docker Compose to apply changes
+- **[COMPLETED]** Created simplified XML files for invoices with balanced entries
+- **[COMPLETED]** Updated manifest to include simplified invoice XML file
+- **[COMPLETED]** Updated module version to 2.7 to apply changes
+- **[STUCK]** Still encountering "The entry is not balanced" error when trying to add invoice and vendor bill data through XML files
+- **[STUCK]** Unable to create invoice and vendor bill demo data automatically through XML files
+- **[STUCK]** Customer invoices and vendor bills remain empty despite attempts to add them programmatically
 
 ## Current Plan
 1. **[COMPLETED]** Test invoice creation to verify chart of accounts error is resolved

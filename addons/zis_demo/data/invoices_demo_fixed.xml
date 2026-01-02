@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- PSAK 409 Compliant Receipts for ZIS Donations -->
+
+        <!-- Receipt for Zakat Donation -->
+        <record id="receipt_zakat_donor_1" model="account.move">
+            <field name="name">RCT/ZIS/ZAKAT/001</field>
+            <field name="move_type">entry</field>
+            <field name="partner_id" ref="partner_donor_1"/>
+            <field name="date" eval="time.strftime('%Y-%m-20')"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="journal_id" ref="journal_amanah_cash"/>
+            <field name="ref">Zakat Donation Receipt</field>
+            <field name="narration">Zakat received from donor as amanah (trust) to be distributed according to PSAK 409 standards. This is not organizational income.</field>
+        </record>
+
+        <record id="receipt_zakat_donor_1_line_1" model="account.move.line">
+            <field name="name">Zakat Donation</field>
+            <field name="move_id" ref="receipt_zakat_donor_1"/>
+            <field name="account_id" ref="account_distribusi_zakat"/>
+            <field name="debit">2000000</field>
+            <field name="credit">0</field>
+        </record>
+
+        <record id="receipt_zakat_donor_1_line_2" model="account.move.line">
+            <field name="name">Cash Receipt for Zakat</field>
+            <field name="move_id" ref="receipt_zakat_donor_1"/>
+            <field name="account_id" ref="account_cash_amanah"/>
+            <field name="debit">0</field>
+            <field name="credit">2000000</field>
+        </record>
+
+        <!-- Receipt for Infak Donation -->
+        <record id="receipt_infak_donor_2" model="account.move">
+            <field name="name">RCT/ZIS/INFAK/001</field>
+            <field name="move_type">entry</field>
+            <field name="partner_id" ref="partner_donor_2"/>
+            <field name="date" eval="time.strftime('%Y-%m-22')"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="journal_id" ref="journal_amanah_bank"/>
+            <field name="ref">Infak Donation Receipt</field>
+            <field name="narration">Infak received from donor as amanah (trust) to be distributed according to PSAK 409 standards. This is not organizational income.</field>
+        </record>
+
+        <record id="receipt_infak_donor_2_line_1" model="account.move.line">
+            <field name="name">Infak Donation</field>
+            <field name="move_id" ref="receipt_infak_donor_2"/>
+            <field name="account_id" ref="account_distribusi_infak"/>
+            <field name="debit">5000000</field>
+            <field name="credit">0</field>
+        </record>
+
+        <record id="receipt_infak_donor_2_line_2" model="account.move.line">
+            <field name="name">Bank Receipt for Infak</field>
+            <field name="move_id" ref="receipt_infak_donor_2"/>
+            <field name="account_id" ref="account_bank_amanah"/>
+            <field name="debit">0</field>
+            <field name="credit">5000000</field>
+        </record>
+
+        <!-- Receipt for Shodaqoh Donation -->
+        <record id="receipt_shodaqoh_donor_3" model="account.move">
+            <field name="name">RCT/ZIS/SHODAQOH/001</field>
+            <field name="move_type">entry</field>
+            <field name="partner_id" ref="partner_donor_3"/>
+            <field name="date" eval="time.strftime('%Y-%m-25')"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="journal_id" ref="journal_amanah_cash"/>
+            <field name="ref">Shodaqoh Donation Receipt</field>
+            <field name="narration">Shodaqoh received from donor as amanah (trust) to be distributed according to PSAK 409 standards. This is not organizational income.</field>
+        </record>
+
+        <record id="receipt_shodaqoh_donor_3_line_1" model="account.move.line">
+            <field name="name">Shodaqoh Donation</field>
+            <field name="move_id" ref="receipt_shodaqoh_donor_3"/>
+            <field name="account_id" ref="account_distribusi_shodaqoh"/>
+            <field name="debit">1500000</field>
+            <field name="credit">0</field>
+        </record>
+
+        <record id="receipt_shodaqoh_donor_3_line_2" model="account.move.line">
+            <field name="name">Cash Receipt for Shodaqoh</field>
+            <field name="move_id" ref="receipt_shodaqoh_donor_3"/>
+            <field name="account_id" ref="account_cash_amanah"/>
+            <field name="debit">0</field>
+            <field name="credit">1500000</field>
+        </record>
+    </data>
+</odoo>

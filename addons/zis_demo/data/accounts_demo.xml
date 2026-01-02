@@ -53,22 +53,7 @@
             <field name="reconcile" eval="False"/>
         </record>
 
-        <!-- Operational Cash and Bank Accounts (Company Assets, not Amanah) -->
-        <record id="account_cash_amil" model="account.account">
-            <field name="code">100001</field>
-            <field name="name">Kas Operasional Amil</field>
-            <field name="account_type">asset_cash</field>
-            <field name="reconcile" eval="False"/>
-        </record>
-
-        <record id="account_bank_amil" model="account.account">
-            <field name="code">100002</field>
-            <field name="name">Rekening Operasional Amil</field>
-            <field name="account_type">asset_cash</field>
-            <field name="reconcile" eval="True"/>
-        </record>
-
-        <!-- Amanah Cash and Bank Accounts (for Zakat funds) -->
+        <!-- Amanah Cash and Bank Accounts (Amanah Assets) -->
         <record id="account_cash_amanah" model="account.account">
             <field name="code">110002</field>
             <field name="name">Kas Amanah Zakat</field>
@@ -82,6 +67,21 @@
             <field name="name">Rekening Amanah Zakat</field>
             <field name="account_type">asset_cash</field>
             <field name="group_id" ref="account_group_amanah_zakat"/>
+            <field name="reconcile" eval="True"/>
+        </record>
+
+        <!-- Operational Cash and Bank Accounts (Company Assets, not Amanah) -->
+        <record id="account_cash_amil" model="account.account">
+            <field name="code">100001</field>
+            <field name="name">Kas Operasional Amil</field>
+            <field name="account_type">asset_cash</field>
+            <field name="reconcile" eval="False"/>
+        </record>
+
+        <record id="account_bank_amil" model="account.account">
+            <field name="code">100002</field>
+            <field name="name">Rekening Operasional Amil</field>
+            <field name="account_type">asset_cash</field>
             <field name="reconcile" eval="True"/>
         </record>
 
@@ -110,7 +110,7 @@
             <field name="reconcile" eval="False"/>
         </record>
 
-        <!-- Beban Operasional Amil Accounts -->
+        <!-- Beban Distribusi Accounts -->
         <record id="account_beban_distribusi_zakat" model="account.account">
             <field name="code">500001</field>
             <field name="name">Beban Distribusi Zakat</field>
@@ -135,6 +135,7 @@
             <field name="reconcile" eval="False"/>
         </record>
 
+        <!-- Beban Operasional Amil Account -->
         <record id="account_beban_operasional_amil" model="account.account">
             <field name="code">500004</field>
             <field name="name">Beban Operasional Amil</field>
@@ -143,8 +144,8 @@
             <field name="reconcile" eval="False"/>
         </record>
 
-        <!-- Assets Account for Non-Cash Donations -->
-        <record id="account_assets_current" model="account.account">
+        <!-- Aset Non-Tunai Amanah Account -->
+        <record id="account_aset_non_tunai_amanah" model="account.account">
             <field name="code">110004</field>
             <field name="name">Aset Non-Tunai Amanah</field>
             <field name="account_type">asset_current</field>
